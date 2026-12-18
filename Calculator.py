@@ -41,7 +41,11 @@ def calculator():
         elif op == "*":
             result = num1 * num2
         elif op == "/":
-            result = num1 / num2
+            if num2 == 0:
+                print("\nDIVIDE BY 0 ERROR")
+                continue
+            else:
+                result = num1 / num2 
 
         #show the result
         print(f"\n{num1} {op} {num2} = {result}\n")
