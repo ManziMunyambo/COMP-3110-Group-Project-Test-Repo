@@ -16,11 +16,9 @@ def add_task(tasks: list[dict[str, object]], title: str) -> dict[str, object]: #
     return task
 
 def complete_task(tasks: list[dict[str, object]], index: int) -> dict[str, object]: #complete a task on the to do list
-    if is_valid_index(tasks, index):
-        tasks[index]["complete!"] = True 
-        return tasks[index]
-    else:
-        return None
+    if index >= len(tasks):
+        raise IndexError("\nError. Task index out of range")
+    return tasks.pop(index)
 
 def remove_task(tasks: list[dict[str, object]], index: int) -> dict[str, object]: #remove a task from the to do list
     if is_valid_index(tasks, index):
