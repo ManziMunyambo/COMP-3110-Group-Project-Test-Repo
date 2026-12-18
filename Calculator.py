@@ -39,7 +39,7 @@ def calculator():
                 result = abs(num1)
 
             print(f"\n{op}({num1}) = {result}")
-            
+            continue
 
         #branch for binary operations
         try:
