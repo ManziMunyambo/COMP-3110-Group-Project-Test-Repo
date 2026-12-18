@@ -1,15 +1,17 @@
 def calculator():
     print("\n --- Python Calculator ---")
-    print("\nOperations: +, - , *, /\n")
+    print("\nBinary Operations: +, - , *, /\n")
+    print("\nUnary Operations: abs")
     print("\nEnter 'q' to quit\n")
+
+    binary_ops = ["+", "-", "*", "/"]
+    unary_ops = ["abs"]
 
     #calculator loop
     while True:
-        operations = ["+", "-", "*", "/"]
-        
         #user chooses the operation
         print("\nHere are the available operations:\n")
-        for operation in operations:
+        for operation in binary_ops + unary_ops:
             print(f"{operation} ")
 
         op = input("\nPlease choose an operation (or 'q' to quit) -> ").strip().lower()
@@ -20,12 +22,26 @@ def calculator():
             break
 
         #invalid input
-        if op not in operations:
+        if op not in binary_ops and op not in unary_ops:
             print("\nInvalid choice. Please try again")
             continue 
 
+        #branch for unary operations
+        if op in unary_ops:
+            try:
+                num1 = int(input("\nPlease enter a number -> "))
+            except ValueError:
+                print("\nInvalid value. Please enter an actual number")
+                continue 
 
-        #get numbers from the user
+            #perform unary operations. If else tree
+            if op == "abs":
+                result = abs(num1)
+
+            print(f"\n{op}({num1}) = {result}")
+            
+
+        #branch for binary operations
         try:
             num1 = int(input("\nPlease enter the first number -> "))
             num2 = int(input("\nPlease enter the second number -> "))
