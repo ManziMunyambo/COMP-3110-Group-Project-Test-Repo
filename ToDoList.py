@@ -16,9 +16,9 @@ def add_task(tasks: list[dict[str, object]], title: str) -> dict[str, object]: #
     return task
 
 def complete_task(tasks: list[dict[str, object]], index: int) -> dict[str, object]: #complete a task on the to do list
-    if index >= len(tasks):
-        raise IndexError("\nError. Task index out of range")
-    return tasks.pop(index)
+    if is_valid_index(tasks, index):
+        tasks[index]["completed"] = True 
+        return tasks[index]
 
 def remove_task(tasks: list[dict[str, object]], index: int) -> dict[str, object]: #remove a task from the to do list
     if is_valid_index(tasks, index):
@@ -37,8 +37,8 @@ if __name__ == "__main__":
     add_task(tasks, "Review pull requests")
 
     complete_task(tasks, 0)
-    print("\nAfter completing task 0:\n", list_tasks(tasks))
+    print("\nAfter completing task 0:\n", list_tasks(tasks, True))
 
-    remove = remove(task(tasks, 1))
-    print("\nRemoved: ", removed)
-    print("\nRemaining tasks:\n", list_tasks(tasks))
+    remove = remove_task(tasks, 1)
+    print("\nRemoved: ", remove)
+    print("\nRemaining tasks:\n", list_tasks(tasks, True), "\n")
