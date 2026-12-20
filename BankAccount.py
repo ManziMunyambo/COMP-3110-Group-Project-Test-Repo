@@ -34,8 +34,9 @@ def transfer(chequing: float, savings: float | None, amount: float, direction: s
     if direction == "to_savings":
         if amount > chequing:
             raise ValueError("\nError. Insufficient funds in chequing account")
+        new_chequing = withdraw(chequing, amount)
         new_savings = deposit(savings, amount)
-        return chequing, new_savings
+        return new_chequing, new_savings
 
     if direction == "to_chequing":
         new_savings = withdraw(savings, amount)
