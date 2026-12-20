@@ -31,6 +31,29 @@ def list_tasks(tasks: list[dict[str, object]], include_completed: bool) -> list[
         return [dict(task) for task in tasks]
     return [dict(task) for task in tasks if not task["completed"]]
 
+def set_priorities(tasks: list[dict[str, object]]) -> None #user can designate priorities for things on their to do list
+    for i, task in enumerate(tasks):
+        while True:
+            number = input(f"\nSet priority for '{task['title']}' (e.x. 1, 2, 3,...) -> ").strip()
+            try:
+                priority = int(number)
+                if priority < 1:
+                    print("\nError. Priority must be at least 1")
+                    continue 
+                task["priority"] = priority
+                break
+            except ValueError:
+                print("\nError. Please enter a valid number")
+
+def display_priorities(tasks: list[dict[str, object]]) -> None:
+    print("\nTasks by priority:")
+    ordered = (tasks, key=lamba t: (t["priority"] if t["priority"] is not None else 0))
+    for task in ordered:
+        status = "done" if task["completed"] else "pending"
+        prio = f"#{task['priority']}" if task["priority"] is not None else "unset"
+        print(f"\n[{prio} {task['title']} ({status})]")
+        
+
 if __name__ == "__main__":
     tasks = create_todo_list()
     add_task(tasks, "Write bug-fixing commits")
@@ -42,3 +65,6 @@ if __name__ == "__main__":
     remove = remove_task(tasks, 1)
     print("\nRemoved: ", remove)
     print("\nRemaining tasks:\n", list_tasks(tasks, True), "\n")
+
+    set_priorities(tasks)
+    display_priorities(tasks)
