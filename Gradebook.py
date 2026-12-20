@@ -25,10 +25,12 @@ def edit_grade(courses: dict[str, float], course: str, new_grade: float) -> dict
     if new_grade < 0 or new_grade > 100:
         raise ValueError("\nError. Grade must be a valid percentage")
 
-    if course not in courses:
-        raise KeyError(f"\nError. Course \"{course}\" is not a registered course")
+    target = course.strip().lower()
+    matched_key = next((k for k in courses if k.lower() == target), None)
+    if matched_key is None:
+        raise KeyError(f"\nError. Course {course.strip()} was not found")
 
-    courses[course] = float(new_grade)
+    courses[matched_key] = float(new_grade)
     return courses
 
 def average(courses: dict[str, int]) -> float: #find the average across all courses
