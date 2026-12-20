@@ -31,7 +31,7 @@ def list_tasks(tasks: list[dict[str, object]], include_completed: bool) -> list[
         return [dict(task) for task in tasks]
     return [dict(task) for task in tasks if not task["completed"]]
 
-def set_priorities(tasks: list[dict[str, object]]) -> None #user can designate priorities for things on their to do list
+def set_priorities(tasks: list[dict[str, object]]) -> None: #user can designate priorities for things on their to do list
     for i, task in enumerate(tasks):
         while True:
             number = input(f"\nSet priority for '{task['title']}' (e.x. 1, 2, 3,...) -> ").strip()
@@ -47,7 +47,7 @@ def set_priorities(tasks: list[dict[str, object]]) -> None #user can designate p
 
 def display_priorities(tasks: list[dict[str, object]]) -> None:
     print("\nTasks by priority:")
-    ordered = (tasks, key=lamba t: (t["priority"] if t["priority"] is not None else 0))
+    ordered = sorted(tasks, key=lambda t: (t["priority"] is None, t["priority"] if t["priority"] is not None else 0))
     for task in ordered:
         status = "done" if task["completed"] else "pending"
         prio = f"#{task['priority']}" if task["priority"] is not None else "unset"
