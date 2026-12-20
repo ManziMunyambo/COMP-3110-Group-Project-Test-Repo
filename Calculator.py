@@ -1,3 +1,9 @@
+def factorial(n: int) -> int: #unary operation, factorial
+    result = 1
+    for i in range(1,n):
+        result *= i 
+    return result
+
 def calculator():
     print("\n --- Python Calculator ---")
     print("\nBinary Operations: +, - , *, /\n")
@@ -5,7 +11,7 @@ def calculator():
     print("\nEnter 'q' to quit\n")
 
     binary_ops = ["+", "-", "*", "/"]
-    unary_ops = ["abs"]
+    unary_ops = ["abs", "fact"]
 
     #calculator loop
     while True:
@@ -37,6 +43,8 @@ def calculator():
             #perform unary operations. If else tree
             if op == "abs":
                 result = abs(num1)
+            elif op == "fact":
+                result = factorial(num1)
 
             print(f"\n{op}({num1}) = {result}")
             continue
